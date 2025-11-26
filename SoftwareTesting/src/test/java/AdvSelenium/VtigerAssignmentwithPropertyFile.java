@@ -1,0 +1,61 @@
+package AdvSelenium;
+
+import java.io.FileInputStream;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.IOException;
+import java.time.Duration;
+import java.util.Properties;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.testng.annotations.Test;
+
+public class VtigerAssignmentwithPropertyFile {
+    @Test
+	public void Vtiger_Property_FileAssignment() throws IOException {
+  
+   	 FileInputStream fis=new FileInputStream("C:\\Users\\Admin\\Desktop\\CommonData.properties");
+   	 Properties pObj = new Properties();
+   	 pObj.load(fis);
+   	 String Browser=pObj.getProperty("browser");
+   	 String Url=pObj.getProperty("url");
+   	 String UserName= pObj.getProperty("username");
+   	String Password= pObj.getProperty("password");
+     WebDriver driver = null;
+     if(Browser.equals("chrome"))
+     {
+    	 driver = new ChromeDriver();
+     }else if(Browser.equals("edge"))
+     {
+    	 driver=new EdgeDriver();
+     }else
+     { 
+    	 driver=new FirefoxDriver();
+     }
+     driver.get(Url);
+     driver.manage().window().maximize();
+     driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
+     driver.findElement(By.name("user_name")).sendKeys(UserName);
+     driver.findElement(By.name("user_password")).sendKeys(Password);
+     driver.findElement(By.id("submitButton")).click();
+     driver.findElement(By.linkText("Organizations")).click();
+     driver.findElement(By.xpath("//img[@title='Create Organization...']")).click();
+     driver.findElement(By.name("accountname")).sendKeys("Cognizant10");
+     driver.findElement(By.name("button")).click();
+     WebElement OrganizationName = driver.findElement(By.xpath("//span[@class='dvHeaderText']"));
+     if (OrganizationName.getText().contains("Cognizant10")) {
+    	 System.out.println("The Header conatins the organization name");
+     }else System.out.println("The header does not contain organization name");
+     
+    driver.findElement(By.xpath("//img[@style='padding: 0px;padding-left:5px']")).click();
+    driver.findElement(By.linkText("Sign Out")).click();
+     
+    }
+
+}
